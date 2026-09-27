@@ -1,5 +1,7 @@
 @import "tailwindcss";
-
+:root{
+  --primary-color:#ff3f6c;
+}
 body{
   font-family: "Open Sans", sans-serif;
   font-optical-sizing: auto;
