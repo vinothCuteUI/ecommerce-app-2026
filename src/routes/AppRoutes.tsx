@@ -28,7 +28,7 @@ const router = createBrowserRouter([
       { path: "products", element: <Products />},
       { path: "product-list", element: <ProductListingPage />},
       {
-        path: "products/:productId",
+        path: "product-detail",
         element: <ProductDetails />
       },
        // ---- Auth-only pages ----

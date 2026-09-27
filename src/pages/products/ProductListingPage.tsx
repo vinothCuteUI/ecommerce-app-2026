@@ -5,12 +5,13 @@ import { dummyProducts, type Product } from "../../store/data/product";
 import dummyFilterSections from "../../store/data/filterData";
 import FilterSidebar from "../../components/filters/FilterSidebar";
 import ProductCard from "../../components/product/ProductCard";
+import { useNavigate } from "react-router-dom";
 
 
 const ProductListingPage: React.FC = () => {
   const [activeFilters, setActiveFilters] = useState<ActiveFilters>({});
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  
+  const navigation = useNavigate()
   const handleFilterChange = (
     sectionId: string,
     value: string,
@@ -117,7 +118,7 @@ const ProductListingPage: React.FC = () => {
               "
             >
               {filteredProducts.map((product) => (
-                <ProductCard key={product.id} {...product} />
+                <ProductCard key={product.id} {...product} onClick={() => navigation("/product-detail")} />
               ))}
             </div>
           )}

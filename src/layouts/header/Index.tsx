@@ -11,7 +11,7 @@ const Header = () => {
                 </div>
                 <nav className='flex grow items-center gap-2 *:text-xs *:uppercase *:leading-none'>
                     <NavLink 
-                        to="/products" 
+                        to="/product-list" 
                         className={({ isActive }) => isActive ? "active-class" : "normal-class"}
                     >
                         Men
