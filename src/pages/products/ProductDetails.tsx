@@ -1,9 +1,11 @@
 import React, { useState } from 'react'
 import { Heart, ShoppingBag, Truck, ShieldCheck, RotateCcw, Tag, ChevronRight } from 'lucide-react'
-import RatingPill from '../../components/common/RatingPill'
+import RatingPill from '../../components/product/RatingPill'
 import Button from '../../components/common/Button'
 import type { ProductCardProps } from '../../types/product'
 import Breadcrumb from '../../components/common/Breadcrumb'
+import Reviews from '../../components/product/Reviews'
+import { customerPhotos, ratingBreakdown, reviews } from '../../store/data/product'
 
 
 interface ProductDetailsProps extends ProductCardProps {
@@ -15,24 +17,28 @@ interface ProductDetailsProps extends ProductCardProps {
   couponDiscount?: number
 }
 
-const ProductDetails: React.FC<ProductDetailsProps> = ({
-  brand = 'Roadster',
-  title = 'Men Blue Washed Denim Jacket',
-  price = 1299,
-  currencySymbol = 'Rs.',
-  mrp = 2999,
-  images = [
+const DUMMY_Details: ProductDetailsProps  = {
+  brand: 'Roadster',
+  title: 'Men Blue Washed Denim Jacket',
+  price: 1299,
+  currencySymbol: 'Rs.',
+  mrp: 2999,
+  images: [
     'https://picsum.photos/seed/jacket-1/500/650',
     'https://picsum.photos/seed/jacket-2/500/650',
     'https://picsum.photos/seed/jacket-3/500/650',
     'https://picsum.photos/seed/jacket-4/500/650',
   ],
-  sizes = ['S', 'M', 'L', 'XL', 'XXL'],
-  outOfStockSizes = [],
-  bestPrice = 1099,
-  couponCode = 'NEW400',
-  couponDiscount = 400,
-}) => {
+  sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+  outOfStockSizes: [],
+  bestPrice: 1099,
+  couponCode: 'NEW400',
+  couponDiscount: 400,
+}
+
+const ProductDetails: React.FC = () => {
+  const [productDetail, setProductDetail] = useState<ProductDetailsProps>(DUMMY_Details);
+  const {mrp, price, images, sizes, outOfStockSizes, title, brand, currencySymbol, bestPrice, couponCode, couponDiscount} = productDetail
   const discountPercent =
     mrp && mrp > price ? Math.round(((mrp - price) / mrp) * 100) : null
 
@@ -40,6 +46,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
   const [selectedSize, setSelectedSize] = useState<string | null>(null)
   const [pincode, setPincode] = useState('')
   const [wishlisted, setWishlisted] = useState(false)
+
 
   return (
     <div className='w-[90%] mx-auto'>
@@ -52,12 +59,12 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
         ]}
       />
 
-      <div className='flex flex-wrap mx-auto pt-5 gap-8'>
+      <div className='flex flex-wrap mx-auto pt-5'>
         {/* Image gallery */}
         <div className='w-full md:w-[55%] flex gap-3'>
           {/* Thumbnails */}
           <div className='flex flex-col gap-2'>
-            {images.map((img, i) => (
+            {images?.map((img, i) => (
               <button
                 key={img}
                 type='button'
@@ -77,9 +84,9 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
           </div>
 
           {/* Main image */}
-          <div className='flex-1 bg-gray-50 rounded overflow-hidden h-[600px]'>
+          <div className='flex-1 bg-gray-50 rounded overflow-hidden h-150'>
             <img
-              src={images[activeImage]}
+              src={images ? images[activeImage] : ''}
               alt={title}
               className='w-full h-full object-cover object-top'
             />
@@ -87,7 +94,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
         </div>
 
         {/* Details */}
-        <div className='grow'>
+        <div className='grow md:w-[45%] pl-8'>
           <h2 className='text-xl font-semibold text-gray-900 leading-tight mb-2 uppercase'>
             {brand}
           </h2>
@@ -124,8 +131,8 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
               </Button>
             </div>
             <div className='flex gap-2.5 flex-wrap'>
-              {sizes.map((size) => {
-                const disabled = outOfStockSizes.includes(size)
+              {sizes?.map((size) => {
+                const disabled = outOfStockSizes?.includes(size)
                 const selected = selectedSize === size
                 return (
                   <button
@@ -224,6 +231,16 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                 <li>Coupon Discount {currencySymbol}{couponDiscount} off (check cart for final savings)</li>
               </ul>
             </div>
+          </div>
+
+          <div>
+            <Reviews
+              overallRating={4.5}
+              verifiedBuyerCount={65}
+              ratingBreakdown={ratingBreakdown}
+              customerPhotos={customerPhotos}
+              reviews={reviews}
+            />
           </div>
         </div>
       </div>

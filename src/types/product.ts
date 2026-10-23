@@ -51,3 +51,45 @@ export interface FilterSidebarProps {
 }
 
 export const ACCENT = "#ff3f6c";
+
+export interface RatingBreakdown {
+  star: 1 | 2 | 3 | 4 | 5
+  count: number
+}
+
+export interface ReviewItem {
+  id: string
+  author: string
+  date: string
+  rating: number
+  text: string
+  images?: string[]
+  helpfulCount?: number
+  unhelpfulCount?: number
+  verified?: boolean
+}
+
+export interface ReviewsProps {
+  overallRating: number
+  verifiedBuyerCount: number
+  ratingBreakdown: RatingBreakdown[]
+  customerPhotos?: string[]
+  reviews: ReviewItem[]
+}
+
+export interface CartItem {
+  id: string
+  imageUrl: string
+  brand: string
+  title: string
+  soldBy: string
+  size: string
+  availableSizes: string[]
+  qty: number
+  maxQty?: number
+  price: number
+  mrp: number
+  returnDays: number
+  deliveryRange: string
+  selected: boolean
+}
