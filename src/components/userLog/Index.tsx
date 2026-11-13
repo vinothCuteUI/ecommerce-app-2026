@@ -1,7 +1,8 @@
 import { Heart, ShoppingCart, UserRound } from 'lucide-react'
-import React from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const UserLog = () => {
+    const navigation = useNavigate()
     return (
         <div className='w-60 flex justify-end relative gap-4 *:text-xs *:text-center [&>div]:cursor-pointer [&>div>svg]:m-auto'>
             <div className=''>
@@ -12,7 +13,7 @@ const UserLog = () => {
                 <Heart size={16}  color='#777' />
                 <span>Wishlist</span>
             </div>
-            <div>
+            <div onClick={() => navigation("cart")}>
                 <ShoppingCart size={16} color='#777' />
                 <span>Cart</span>
             </div>

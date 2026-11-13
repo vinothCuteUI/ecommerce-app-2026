@@ -1,5 +1,5 @@
 
-import type { ProductCardProps } from "../../types/product";
+import type { ProductCardProps, RatingBreakdown, ReviewItem } from "../../types/product";
 
 export type Product = Omit<ProductCardProps, "onClick" | "onWishlist"> & {
   id: string;
@@ -79,5 +79,49 @@ export const dummyProducts: Product[] = [
     currencySymbol: "Rs.",
   },
 ];
+
+export const reviews: ReviewItem[] = [
+  {
+    id: 'r1',
+    author: 'Vatsal Raj',
+    date: '22 May 2026',
+    rating: 5,
+    verified: true,
+    text: 'The Tommy Hilfiger T-shirt combines comfort, quality, and timeless style. The fabric feels soft and breathable, while the fit is flattering and comfortable for everyday wear. Its iconic branding and premium finish make it a versatile choice for casual outfits.',
+    images: [
+      'https://picsum.photos/seed/review-1a/150/150',
+      'https://picsum.photos/seed/review-1b/150/150',
+      'https://picsum.photos/seed/review-1c/150/150',
+    ],
+    helpfulCount: 0,
+    unhelpfulCount: 0,
+  },
+  {
+    id: 'r2',
+    author: 'Pooja',
+    date: '30 June 2026',
+    rating: 4,
+    verified: true,
+    text: 'Fabric feels premium and the fitting is excellent.',
+    helpfulCount: 0,
+    unhelpfulCount: 0,
+  },
+]
+
+// Dummy review data — replace with real data from your API.
+export const ratingBreakdown: RatingBreakdown[] = [
+  { star: 5, count: 50 },
+  { star: 4, count: 7 },
+  { star: 3, count: 2 },
+  { star: 2, count: 0 },
+  { star: 1, count: 6 },
+]
+
+export const customerPhotos = [
+  'https://picsum.photos/seed/review-photo-1/200/200',
+  'https://picsum.photos/seed/review-photo-2/200/200',
+  'https://picsum.photos/seed/review-photo-3/200/200',
+  'https://picsum.photos/seed/review-photo-4/200/200',
+]
 
 export default dummyProducts;

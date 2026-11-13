@@ -4,3 +4,6 @@ export const formatReviewCount = (count: number): string => {
   }
   return count.toString();
 }
+
+export const formatINR = (amount: number): string =>
+  `₹${amount.toLocaleString('en-IN')}`

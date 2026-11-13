@@ -1,7 +1,7 @@
 import React from "react";
 import { Heart } from "lucide-react";
 import type { ProductCardProps } from "../../types/product";
-import RatingPill from "../common/RatingPill";
+import RatingPill from "./RatingPill";
 
 
 

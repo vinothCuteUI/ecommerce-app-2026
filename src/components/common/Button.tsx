@@ -2,11 +2,14 @@ import React from 'react'
 
 const ACCENT = '#ff3f6c'
 
-export type ButtonVariant = 'primary' | 'outline' | 'ghost'
+export type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'accentOutline'
+export type ButtonSize = 'sm' | 'md' | 'lg'
 
 export interface ButtonProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'className'> {
   variant?: ButtonVariant
+  /** sm = compact, md = default, lg = prominent (e.g. checkout CTAs) */
+  size?: ButtonSize
   icon?: React.ReactNode
   iconAfter?: React.ReactNode
   fullWidth?: boolean
@@ -14,17 +17,34 @@ export interface ButtonProps
 }
 
 const baseClasses =
-  'flex items-center justify-center gap-2 text-sm font-semibold rounded-md transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
+  'flex items-center justify-center gap-2 font-semibold rounded-md transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
 
+// Variants control color / border / casing only.
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'text-white uppercase tracking-wide py-3 hover:opacity-90',
+  primary: 'text-white uppercase tracking-wide hover:opacity-90',
   outline:
-    'border border-gray-300 text-gray-700 uppercase tracking-wide py-3 hover:border-gray-400',
-  ghost: 'py-1 hover:opacity-80',
+    'border border-gray-300 text-gray-700 uppercase tracking-wide hover:border-gray-400',
+  ghost: 'hover:opacity-80',
+  accentOutline: 'border uppercase tracking-wide hover:bg-pink-50',
+}
+
+// Sizes control text size and padding.
+const sizeClasses: Record<ButtonSize, string> = {
+  sm: 'text-xs py-2 px-4',
+  md: 'text-sm py-3 px-5',
+  lg: 'text-base py-4 px-6',
+}
+
+// Ghost buttons are text links, so they only get vertical padding.
+const ghostSizeClasses: Record<ButtonSize, string> = {
+  sm: 'text-xs py-0.5',
+  md: 'text-sm py-1',
+  lg: 'text-base py-1.5',
 }
 
 const Button: React.FC<ButtonProps> = ({
   variant = 'primary',
+  size = 'md',
   icon,
   iconAfter,
   fullWidth = false,
@@ -38,12 +58,17 @@ const Button: React.FC<ButtonProps> = ({
       ? { backgroundColor: ACCENT, ...style }
       : variant === 'ghost'
       ? { color: ACCENT, ...style }
+      : variant === 'accentOutline'
+      ? { color: ACCENT, borderColor: ACCENT, ...style }
       : { ...style }
+
+  const sizeClass =
+    variant === 'ghost' ? ghostSizeClasses[size] : sizeClasses[size]
 
   return (
     <button
       type='button'
-      className={`${baseClasses} ${variantClasses[variant]} ${
+      className={`${baseClasses} ${variantClasses[variant]} ${sizeClass} ${
         fullWidth ? 'w-full' : ''
       } ${className}`}
       style={variantStyle}
