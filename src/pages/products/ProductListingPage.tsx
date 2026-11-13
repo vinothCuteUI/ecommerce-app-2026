@@ -4,7 +4,7 @@ import type { ActiveFilters } from "../../types/product";
 import { dummyProducts, type Product } from "../../store/data/product";
 import dummyFilterSections from "../../store/data/filterData";
 import FilterSidebar from "../../components/filters/FilterSidebar";
-import ProductCard from "../../components/product/ProductCard";
+import ProductCard from "../../features/product/ProductCard";
 import { useNavigate } from "react-router-dom";
 
 

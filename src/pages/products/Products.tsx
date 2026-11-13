@@ -1,5 +1,5 @@
 import React from 'react'
-import ProductCard from '../../components/product/ProductCard'
+import ProductCard from '../../features/product/ProductCard'
 import dummyProducts from '../../store/data/product'
 
 const Products = () => {

@@ -10,6 +10,7 @@ import CartPage from "../pages/cart/CartPage";
 import Orders from "../pages/orders/Orders";
 import Payment from "../pages/payment/Payment";
 import ProductListingPage from "../pages/products/ProductListingPage";
+import OrderDetail from "../features/product/order/OrderDetail";
 
 
 const router = createBrowserRouter([
@@ -41,9 +42,17 @@ const router = createBrowserRouter([
       {
         path: "orders",
         element: (
-          <ProtectedRoute>
+          // <ProtectedRoute>
             <Orders />
-          </ProtectedRoute>
+          // </ProtectedRoute>
+        ),
+      },
+      {
+        path: "order-detail",
+        element: (
+          // <ProtectedRoute>
+            <OrderDetail />
+          // </ProtectedRoute>
         ),
       },
       {

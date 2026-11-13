@@ -7,3 +7,21 @@ export const formatReviewCount = (count: number): string => {
 
 export const formatINR = (amount: number): string =>
   `₹${amount.toLocaleString('en-IN')}`
+
+
+// Applied through Button's `style` prop so they always win over the size classes.
+export const crimsonButtonStyle: React.CSSProperties = {
+  backgroundColor: 'var(--primary-color)',
+  fontSize: 11,
+  paddingTop: 12,
+  paddingBottom: 12,
+}
+
+export const grayButtonStyle: React.CSSProperties = {
+  backgroundColor: '#efeff1',
+  borderColor: 'transparent',
+  color: '#1f2937',
+  fontSize: 11,
+  paddingTop: 12,
+  paddingBottom: 12,
+}
