@@ -12,6 +12,15 @@ export interface ProductCardProps {
   onWishlist?: () => void;
 }
 
+export interface ProductDetailsProps extends Omit<ProductCardProps, "imageUrl" | "rating" | "reviewCount"> {
+  images?: string[]
+  sizes?: string[]
+  outOfStockSizes?: string[]
+  bestPrice?: number
+  couponCode?: string
+  couponDiscount?: number
+}
+
 
 export interface FilterOption {
   label: string;
@@ -93,3 +102,4 @@ export interface CartItem {
   deliveryRange: string
   selected: boolean
 }
+

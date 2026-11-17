@@ -4,7 +4,7 @@ import UserLog from '../../components/userLog/Index'
 
 const Header = () => {
     return (
-        <header className='py-2 border-b border-gray-200'>
+        <header className='py-2 border-b border-gray-200 bg-white'>
             <div className='container flex items-center gap-2 px-10'>
                 <div className='w-25'>
                     <h2>Logo</h2>
@@ -30,7 +30,7 @@ const Header = () => {
                     </NavLink>
                 </nav>
                 <div className='w-75'>
-                    <SearchBox  />
+                    <SearchBox placeholder='Search...'  />
                 </div>
                 <div>
                     <UserLog />

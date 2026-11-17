@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react';
 import React, { useMemo, useState } from 'react'
-import { ACCENT, type FilterSection, type FilterSidebarProps } from '../../types/product';
+import { type FilterSection, type FilterSidebarProps } from '../../types/product';
 
 
 /* ---------------- Price range (dual handle slider) ---------------- */
@@ -28,7 +28,7 @@ const PriceRange: React.FC<{
           style={{
             left: `${loPercent}%`,
             right: `${100 - hiPercent}%`,
-            backgroundColor: ACCENT,
+            backgroundColor: "text-(--primary-color)",
           }}
         />
         <input
@@ -41,7 +41,7 @@ const PriceRange: React.FC<{
           onMouseUp={() => onCommit(lo, hi)}
           onTouchEnd={() => onCommit(lo, hi)}
           className="range-thumb absolute w-full top-1/2 -translate-y-1/2 appearance-none bg-transparent pointer-events-none"
-          style={{ accentColor: ACCENT }}
+          style={{ accentColor: "var(--primary-color)" }}
         />
         <input
           type="range"
@@ -53,7 +53,7 @@ const PriceRange: React.FC<{
           onMouseUp={() => onCommit(lo, hi)}
           onTouchEnd={() => onCommit(lo, hi)}
           className="range-thumb absolute w-full top-1/2 -translate-y-1/2 appearance-none bg-transparent pointer-events-none"
-          style={{ accentColor: ACCENT }}
+          style={{ accentColor: "var(--primary-color)" }}
         />
       </div>
       <div className="flex items-center justify-between mt-3 text-xs text-gray-600">
@@ -67,30 +67,6 @@ const PriceRange: React.FC<{
           {hi === max ? "+" : ""}
         </span>
       </div>
-
-      {/* thumb styling scoped via a plain <style> tag (Tailwind can't target ::-webkit-slider-thumb via classes) */}
-      <style>{`
-        .range-thumb::-webkit-slider-thumb {
-          pointer-events: auto;
-          appearance: none;
-          width: 14px;
-          height: 14px;
-          border-radius: 9999px;
-          background: white;
-          border: 2px solid ${ACCENT};
-          box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
-          cursor: pointer;
-        }
-        .range-thumb::-moz-range-thumb {
-          pointer-events: auto;
-          width: 14px;
-          height: 14px;
-          border-radius: 9999px;
-          background: white;
-          border: 2px solid ${ACCENT};
-          cursor: pointer;
-        }
-      `}</style>
     </div>
   );
 };
@@ -183,7 +159,7 @@ const FilterSectionBlock: React.FC<{
                       style={{
                         backgroundColor: option.color ?? "#e5e7eb",
                         // @ts-expect-error -- CSS var for ring color via inline style
-                        "--tw-ring-color": ACCENT,
+                        "--tw-ring-color": "text-(--primary-color)",
                       }}
                     />
                   </span>
@@ -194,7 +170,7 @@ const FilterSectionBlock: React.FC<{
                     checked={checked}
                     onChange={(e) => onChange(option.value, e.target.checked)}
                     className="w-4 h-4 shrink-0"
-                    style={{ accentColor: ACCENT }}
+                    style={{ accentColor: "var(--primary-color)" }}
                   />
                 )}
                 <span className="flex-1">{option.label}</span>
@@ -211,8 +187,8 @@ const FilterSectionBlock: React.FC<{
             <button
               type="button"
               onClick={() => setExpanded(true)}
-              className="text-sm font-medium"
-              style={{ color: ACCENT }}
+              className="text-sm font-medium text-(--primary-color)"
+              
             >
               + {remaining} more
             </button>
@@ -221,8 +197,8 @@ const FilterSectionBlock: React.FC<{
             <button
               type="button"
               onClick={() => setExpanded(false)}
-              className="text-sm font-medium"
-              style={{ color: ACCENT }}
+              className="text-sm font-medium text-(--primary-color)"
+             
             >
               Show less
             </button>
@@ -256,8 +232,8 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({
           <button
             type="button"
             onClick={onClearAll}
-            className="text-xs font-bold tracking-wide"
-            style={{ color: ACCENT }}
+            className="text-xs font-bold tracking-wide text-(--primary-color)"
+           
           >
             CLEAR ALL
           </button>

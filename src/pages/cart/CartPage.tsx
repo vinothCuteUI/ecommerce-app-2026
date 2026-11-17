@@ -3,7 +3,7 @@ import { Tag } from 'lucide-react'
 import Button from '../../components/common/Button'
 import type { CartItem } from '../../types/product'
 import { formatINR } from '../../utils/common'
-import CartItemCard from '../../components/product/CartItemCard'
+import CartItemCard from '../../features/product/CartItemCard'
 
 const ACCENT = '#ff3f6c'
 const TEAL = '#0d9488'

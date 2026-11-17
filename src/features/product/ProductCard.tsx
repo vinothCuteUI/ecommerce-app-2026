@@ -76,7 +76,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
             </span>
           )}
           {discountPercent !== null && (
-            <span className="text-xs font-medium text-orange-500">
+            <span className="text-xs font-medium text-(--primary-color)">
               ({discountPercent}% OFF)
             </span>
           )}

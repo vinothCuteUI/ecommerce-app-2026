@@ -4,7 +4,7 @@ import type { ActiveFilters } from "../../types/product";
 import { dummyProducts, type Product } from "../../store/data/product";
 import dummyFilterSections from "../../store/data/filterData";
 import FilterSidebar from "../../components/filters/FilterSidebar";
-import ProductCard from "../../components/product/ProductCard";
+import ProductCard from "../../features/product/ProductCard";
 import { useNavigate } from "react-router-dom";
 
 
@@ -81,8 +81,8 @@ const ProductListingPage: React.FC = () => {
 
       <div className="flex gap-6">
         {/* Desktop sidebar */}
-        <div className="hidden lg:block w-64 shrink-0">
-          <div className="sticky top-4">
+        <div className="hidden lg:block w-75 shrink-0">
+          <div className="sticky top-4 bg-white p-4">
             <FilterSidebar
               sections={dummyFilterSections}
               activeFilters={activeFilters}

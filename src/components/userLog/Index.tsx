@@ -1,4 +1,4 @@
-import { Heart, ShoppingCart, UserRound } from 'lucide-react'
+import { Heart, LayersArrowUp, ShoppingCart, UserRound } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 const UserLog = () => {
@@ -12,6 +12,10 @@ const UserLog = () => {
             <div>
                 <Heart size={16}  color='#777' />
                 <span>Wishlist</span>
+            </div>
+            <div onClick={() => navigation("orders")}>
+                <LayersArrowUp  size={16}  color='#777' />
+                <span>Orders</span>
             </div>
             <div onClick={() => navigation("cart")}>
                 <ShoppingCart size={16} color='#777' />
