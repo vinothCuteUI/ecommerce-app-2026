@@ -13,11 +13,11 @@ export const MetaBlock: React.FC<{
   valueColor?: string
 }> = ({ label, value, valueColor }) => (
   <div className='flex items-center gap-2'>
-    <p className='text-[10px] font-semibold tracking-wider text-gray-500 uppercase'>
+    <p className='text-[11px] text-gray-500 m-0'>
       {label}
     </p>
     <p
-      className='text-[10px] font-semibold m-0'
+      className='text-[11px] m-00'
       style={{ color: valueColor ?? '#4b5563' }}
     >
       {value}
@@ -71,7 +71,7 @@ export const OrderItemInfo: React.FC<{
     <img
       src={item.imageUrl}
       alt={item.title}
-      className='w-13.5 h-16.5 object-cover rounded-sm bg-gray-100 shrink-0'
+      className='w-20.5 h-24.5 object-cover rounded-sm bg-gray-100 shrink-0'
     />
     <div className='min-w-0'>
       <p
@@ -80,19 +80,34 @@ export const OrderItemInfo: React.FC<{
       >
         {item.brand}
       </p>
+      {
+        (item.orderId) && (
+          <MetaBlock label='Order ID' value={item.orderId} />
+        )
+      }
+      
       <h4 className='text-base font-semibold text-gray-900 leading-snug mt-0.5'>
         {item.title}
       </h4>
-       <div className='flex flex-wrap gap-x-10 gap-y-3'>
-          <MetaBlock label='Order Identifier' value={item.orderId} />
+      {
+        (item.estimatedDelivery || item.deliveredOn) && (
           <MetaBlock
             label='Estimated Delivery'
             value={item.estimatedDelivery || item.deliveredOn || 'N/A'}
-            valueColor={CRIMSON}
+            valueColor={"var(--primary-color)"}
           />
-        </div>
+        )
+      }
+       
       <p className='text-[11px] text-gray-500 mt-0.5'>
-        {item.attributes.join(' • ')}
+          {item.attributes.map((attr, inx) => {
+            const separator = inx < item.attributes.length - 1 ? ' • ' : '';
+            const attKey = attr.includes(':') ? attr.split(':')[0].trim() : '';
+            const attValue = attr.includes(':') ? attr.split(':')[1].trim() : attr;
+
+            return <span key={inx}>{attKey}: <b>{attValue}</b>{separator}</span>
+          }
+        )}
       </p>
       <div className='flex items-center gap-2 mt-1.5 flex-wrap'>
         <span className='text-sm font-bold text-gray-900'>

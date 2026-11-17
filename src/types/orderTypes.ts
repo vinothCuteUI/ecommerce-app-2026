@@ -7,7 +7,7 @@ export interface SupportLink {
 export interface OrderItem {
   id: string
    /** e.g. "#VV-8493019482" */
-  orderId: string
+  orderId?: string
   brand: string
   title: string
   imageUrl: string
@@ -34,3 +34,29 @@ export interface OrderItem {
   placedOn?: string
 }
 
+export interface SupportAction {
+  id: string
+  title: string
+  description: string
+  buttonLabel: string
+  icon:string
+  tone?: 'default' | 'danger'
+  disabled?: boolean
+}
+
+export interface SupportHelpline {
+  brandLabel?: string
+  phone?: string
+  availability?: string
+}
+
+
+export interface OrderSupportProps {
+  orderId: string
+  actions?: SupportAction[]
+  onAction?: (actionId: string) => void
+  helpline?: SupportHelpline
+  onStartChat?: () => void
+  accentColor?: string
+  className?: string
+}

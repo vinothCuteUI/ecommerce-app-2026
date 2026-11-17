@@ -1,5 +1,5 @@
 
-import type { OrderItem } from "../../types/orderTypes";
+import type { OrderItem, SupportAction } from "../../types/orderTypes";
 import type { ProductCardProps, ProductDetailsProps, RatingBreakdown, ReviewItem } from "../../types/product";
 
 export type Product = Omit<ProductCardProps, "onClick" | "onWishlist"> & {
@@ -151,14 +151,14 @@ export default dummyProducts;
 export const dummyOrdersInTransit: OrderItem[] = [
   {
     id: 'in1-i1',
-    orderId: '#VV-6493019482',
+    orderId: 'VV-6493019482',
     status: 'in_transit',
     estimatedDelivery: '28 Oct 2026',
     placedOn: '27 Oct 2026',
     brand: 'Vogue Atelier Edit',
     title: 'Structured Wool-Blend Oversized Blazer',
     imageUrl: 'https://picsum.photos/seed/wool-blazer/120/150',
-    attributes: ['Charcoal Gray', 'Size: S', 'Qty: 1'],
+    attributes: ['Color: Charcoal Gray', 'Size: S', 'Qty: 1'],
     price: 245,
     statusLabel: 'Dispatched',
     supportLinks: [
@@ -168,14 +168,14 @@ export const dummyOrdersInTransit: OrderItem[] = [
   },
   {
     id: 'in1-i2',
-    orderId: '#VV-8493019482',
+    orderId: 'VV-8493019482',
     status: 'in_transit',
     estimatedDelivery: '28 Oct 2026',
     placedOn: '27 Oct 2026',
     brand: 'Valor Footwear Lab',
     title: 'Classic Italian Minimalist Sneakers',
     imageUrl: 'https://picsum.photos/seed/white-sneakers/120/150',
-    attributes: ['Chalk White', 'Size: EU 42', 'Qty: 1'],
+    attributes: ['Color: Chalk White', 'Size: EU 42', 'Qty: 1'],
     price: 120,
     statusLabel: 'Dispatched',
     supportLinks: [
@@ -189,7 +189,7 @@ export const dummyOrdersInTransit: OrderItem[] = [
 export const dummyOrdersDelivered: OrderItem[] = [
   {
     id: 'd1-i1',
-    orderId: '#VV-462690241',
+    orderId: 'VV-462690241',
     status: 'delivered',
     deliveredOn: '18 Oct 2026',
     placedOn: '16 Oct 2026',
@@ -204,7 +204,7 @@ export const dummyOrdersDelivered: OrderItem[] = [
   },
   {
     id: 'd2-i1',
-    orderId: '#VV-172190331',
+    orderId: 'VV-172190331',
     status: 'delivered',
     deliveredOn: '18 Oct 2026',
     placedOn: '16 Oct 2026',
@@ -217,4 +217,41 @@ export const dummyOrdersDelivered: OrderItem[] = [
     deliveredNote: 'Delivered to Concierge Front Desk',
     rating: 4,
   }
+]
+
+
+
+export const DEFAULT_SUPPORT_ACTIONS: SupportAction[] = [
+  {
+    id: 'raise-ticket',
+    title: 'Package Delay or Courier Issue',
+    description:
+      'Escalate transit bottlenecks with BlueDart senior dispatch officers.',
+    buttonLabel: 'Raise ticket',
+    icon: "clock"
+  },
+  {
+    id: 'modify-slot',
+    title: 'Change Delivery Address or Date',
+    description: 'Reschedule delivery slot or update gatekeeper instructions.',
+    buttonLabel: 'Modify slot',
+    icon: "calendar"
+  },
+  {
+    id: 'start-claim',
+    title: 'Damaged / Wrong Item Received',
+    description:
+      'Instant photo-verified damage claim with replacement dispatched within 24h.',
+    buttonLabel: 'Start claim',
+    icon: "AlertTriangle",
+  },
+  {
+    id: 'cancel-order',
+    title: 'Cancel Complete Order',
+    description:
+      'Halt the entire cargo consignment and reverse billing unconditionally.',
+    buttonLabel: 'Cancel order',
+    icon: "XCircle",
+    tone: 'danger',
+  },
 ]

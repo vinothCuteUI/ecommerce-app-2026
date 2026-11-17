@@ -48,7 +48,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "order-detail",
+        path: "order-tracking/:orderId",
         element: (
           // <ProtectedRoute>
             <OrderDetail />

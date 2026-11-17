@@ -22,6 +22,7 @@ const InTransitOrderCard: React.FC<InTransitOrderCardProps> = ({
   onTrack,
   onViewDetails
 }) => {
+  
   return (
     <article
       className='rounded-lg overflow-hidden'
@@ -36,7 +37,7 @@ const InTransitOrderCard: React.FC<InTransitOrderCardProps> = ({
         {order.map((item) => (
           <div
             key={item.id}
-            className='flex flex-col md:flex-row md:items-center justify-between gap-4 px-5 py-4'
+            className='flex flex-col md:flex-row md:items-start justify-between gap-4 px-5 py-4'
           >
             <OrderItemInfo
               item={item}
@@ -55,7 +56,7 @@ const InTransitOrderCard: React.FC<InTransitOrderCardProps> = ({
                   size='sm'
                   icon={<Crosshair size={14} />}
                   style={grayButtonStyle}
-                  onClick={() => onTrack?.(item.id, item.orderId)}
+                  onClick={() => onTrack?.(item.id, item.orderId ?? '')}
                 >
                   Track package
                 </Button>
