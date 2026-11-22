@@ -1,7 +1,7 @@
 import React from 'react'
 import { Check } from 'lucide-react'
 import type { OrderItem, SupportLink } from '../../../types/orderTypes'
-import { formatINR } from '../../../utils/common'
+import { formatINR } from '../../../utils/format'
 
 export const CRIMSON = '#b3003c'
 export const TEAL = '#0d9488'
@@ -92,7 +92,7 @@ export const OrderItemInfo: React.FC<{
       {
         (item.estimatedDelivery || item.deliveredOn) && (
           <MetaBlock
-            label='Estimated Delivery'
+            label={item.estimatedDelivery ? 'Estimated Delivery' : 'Delivered On'}
             value={item.estimatedDelivery || item.deliveredOn || 'N/A'}
             valueColor={"var(--primary-color)"}
           />

@@ -1,12 +1,16 @@
 import React from 'react'
 import { Outlet } from 'react-router-dom'
 import Header from './header/Index'
+import Footer from './footer/Index'
 
 const MainLayout = () => {
     return (
-        <div>
+        <div className='flex min-h-screen flex-col'>
             <Header />
-            <Outlet />
+            <main className='flex-1'>
+                <Outlet />
+            </main>
+            <Footer />
         </div>
     )
 }

@@ -8,7 +8,7 @@ import {
   OrderItemInfo
 } from './OrderParts'
 import Button from '../../../components/common/Button'
-import { crimsonButtonStyle, grayButtonStyle } from '../../../utils/common'
+import { crimsonButtonStyle, grayButtonStyle } from '../../../utils/format'
 
 interface InTransitOrderCardProps {
   order: OrderItem[]

@@ -2,48 +2,14 @@ import React, { useMemo, useState } from 'react'
 import { Tag } from 'lucide-react'
 import Button from '../../components/common/Button'
 import type { CartItem } from '../../types/product'
-import { formatINR } from '../../utils/common'
+import { formatINR } from '../../utils/format'
 import CartItemCard from '../../features/product/CartItemCard'
+import { PriceRow, SectionTitle } from '../../components/common/Index'
+import { DONATION_OPTIONS, dummyItems, PLATFORM_FEE } from '../../store/data/product'
 
-const ACCENT = '#ff3f6c'
-const TEAL = '#0d9488'
-const PLATFORM_FEE = 23
-const DONATION_OPTIONS = [10, 20, 50, 100]
 
-// Dummy data — replace with your cart store / API response.
-const dummyItems: CartItem[] = [
-  {
-    id: 'c1',
-    imageUrl: 'https://picsum.photos/seed/leotude-tshirt/200/260',
-    brand: 'Leotude',
-    title: 'Men Printed T-shirt',
-    soldBy: 'LEOTUDE LIFESTYLE PRIVATE LIMITED',
-    size: 'XL',
-    availableSizes: ['S', 'M', 'L', 'XL', 'XXL'],
-    qty: 1,
-    price: 529,
-    mrp: 1099,
-    returnDays: 7,
-    deliveryRange: '29 Oct - 31 Oct',
-    selected: true,
-  },
-]
 
-const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <h3 className='text-xs font-semibold tracking-wide text-gray-500 uppercase'>
-    {children}
-  </h3>
-)
 
-const PriceRow: React.FC<{ label: React.ReactNode; value: React.ReactNode }> = ({
-  label,
-  value,
-}) => (
-  <div className='flex items-center justify-between text-sm text-gray-700'>
-    <span>{label}</span>
-    <span>{value}</span>
-  </div>
-)
 
 interface CartPageProps {
   initialItems?: CartItem[]
@@ -117,7 +83,7 @@ const CartPage: React.FC<CartPageProps> = ({
               onChange={toggleAll}
               disabled={items.length === 0}
               className='w-4 h-4'
-              style={{ accentColor: ACCENT }}
+              style={{ accentColor: "var(--primary-color)" }}
             />
             {selectedItems.length}/{items.length} items selected
           </label>
@@ -184,7 +150,7 @@ const CartPage: React.FC<CartPageProps> = ({
             <button
               type='button'
               className='font-semibold'
-              style={{ color: ACCENT }}
+              style={{ color: "var(--primary-color)" }}
             >
               Login
             </button>{' '}
@@ -204,7 +170,7 @@ const CartPage: React.FC<CartPageProps> = ({
                 if (!e.target.checked) setDonateAmount(null)
               }}
               className='w-4 h-4'
-              style={{ accentColor: ACCENT }}
+              style={{ accentColor: "var(--primary-color)" }}
             />
             Donate and make a difference
           </label>
@@ -219,8 +185,8 @@ const CartPage: React.FC<CartPageProps> = ({
                   onClick={() => selectDonation(amount)}
                   className='rounded-full border bg-white px-4 py-1.5 text-sm font-medium transition-colors'
                   style={{
-                    borderColor: active ? ACCENT : '#d1d5db',
-                    color: active ? ACCENT : '#374151',
+                    borderColor: active ? "var(--primary-color)" : '#d1d5db',
+                    color: active ? "var(--primary-color)" : '#374151',
                   }}
                 >
                   {formatINR(amount)}
@@ -231,7 +197,7 @@ const CartPage: React.FC<CartPageProps> = ({
           <button
             type='button'
             className='mt-4 text-sm font-semibold'
-            style={{ color: ACCENT }}
+            style={{ color: "var(--primary-color)" }}
           >
             Know More
           </button>
@@ -249,7 +215,7 @@ const CartPage: React.FC<CartPageProps> = ({
             <PriceRow
               label='Discount on MRP'
               value={
-                <span style={{ color: TEAL }}>
+                <span style={{ color: "var(--teal-color)" }}>
                   - {formatINR(summary.discountOnMRP)}
                 </span>
               }
@@ -257,7 +223,7 @@ const CartPage: React.FC<CartPageProps> = ({
             <PriceRow
               label='Coupon Discount'
               value={
-                <button type='button' style={{ color: ACCENT }}>
+                <button type='button' style={{ color: "var(--primary-color)" }}>
                   Apply Coupon
                 </button>
               }
@@ -269,7 +235,7 @@ const CartPage: React.FC<CartPageProps> = ({
                   <button
                     type='button'
                     className='ml-1 font-semibold'
-                    style={{ color: ACCENT }}
+                    style={{ color: "var(--primary-color)" }}
                   >
                     Know More
                   </button>
@@ -289,11 +255,11 @@ const CartPage: React.FC<CartPageProps> = ({
 
           <p className='text-xs text-gray-500 mt-5 leading-relaxed'>
             By placing the order, you agree to our{' '}
-            <span className='font-semibold' style={{ color: ACCENT }}>
+            <span className='font-semibold' style={{ color: "var(--primary-color)" }}>
               Terms of Use
             </span>{' '}
             and{' '}
-            <span className='font-semibold' style={{ color: ACCENT }}>
+            <span className='font-semibold' style={{ color: "var(--primary-color)" }}>
               Privacy Policy
             </span>
           </p>

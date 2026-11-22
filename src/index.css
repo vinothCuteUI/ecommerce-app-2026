@@ -1,6 +1,36 @@
 @import "tailwindcss";
+/*
+ * Typography system
+ *   Headings: DM Serif Display (`font-editorial`)
+ *   Body, labels, buttons, prices: Open Sans (the body default)
+ *   Accent only: Caveat (`font-script`), used once for the sale tagline
+ */
+@theme {
+  /* High-contrast serif for all headings: `font-editorial` */
+  --font-editorial: "DM Serif Display", Georgia, "Times New Roman", serif;
+  /* Handwritten accent for taglines: `font-script` */
+  --font-script: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+}
+
+/* Small spaced-out label above a section title, e.g. "NEW ARRIVALS". Set the colour separately. */
+@utility text-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Section title, e.g. "Latest Styles, Just for You". Scales from 28px (mobile) to 44px (desktop). */
+@utility text-section-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
 :root{
   --primary-color:#ff3f6c;
+  --teal-color:#0d9488;
 }
 body{
   font-family: "Open Sans", sans-serif;
