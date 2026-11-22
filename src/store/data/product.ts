@@ -1,6 +1,7 @@
 
 import type { OrderItem, SupportAction } from "../../types/orderTypes";
-import type { ProductCardProps, ProductDetailsProps, RatingBreakdown, ReviewItem } from "../../types/product";
+import { productImage } from "./productImages";
+import type { CartItem, ProductCardProps, ProductDetailsProps, RatingBreakdown, ReviewItem } from "../../types/product";
 
 export type Product = Omit<ProductCardProps, "onClick" | "onWishlist"> & {
   id: string;
@@ -9,7 +10,7 @@ export type Product = Omit<ProductCardProps, "onClick" | "onWishlist"> & {
 export const dummyProducts: Product[] = [
   {
     id: "p1",
-    imageUrl: "https://picsum.photos/seed/levis-tshirt/300/400",
+    imageUrl: productImage('levis-tshirt', 300, 400),
     imageAlt: "Levis white solid lounge t-shirt",
     rating: 4.4,
     reviewCount: 31000,
@@ -21,7 +22,7 @@ export const dummyProducts: Product[] = [
   },
   {
     id: "p2",
-    imageUrl: "https://picsum.photos/seed/hrx-tshirt/300/400",
+    imageUrl: productImage('hrx-tshirt', 300, 400),
     imageAlt: "HRX black crew neck t-shirt",
     rating: 4.2,
     reviewCount: 18500,
@@ -33,7 +34,7 @@ export const dummyProducts: Product[] = [
   },
   {
     id: "p3",
-    imageUrl: "https://picsum.photos/seed/puma-tshirt/300/400",
+    imageUrl: productImage('puma-tshirt', 300, 400),
     imageAlt: "Puma grey graphic t-shirt",
     rating: 4.6,
     reviewCount: 9800,
@@ -45,8 +46,8 @@ export const dummyProducts: Product[] = [
   },
   {
     id: "p4",
-    imageUrl: "https://picsum.photos/seed/roadster-tshirt/300/400",
-    imageAlt: "Roadster navy striped t-shirt",
+    imageUrl: productImage('roadster-tshirt', 300, 400),
+    imageAlt: "Roadster beige striped t-shirt",
     rating: 4.1,
     reviewCount: 5400,
     brand: "Roadster",
@@ -57,7 +58,7 @@ export const dummyProducts: Product[] = [
   },
   {
     id: "p5",
-    imageUrl: "https://picsum.photos/seed/nike-tshirt/300/400",
+    imageUrl: productImage('nike-tshirt', 300, 400),
     imageAlt: "Nike dri-fit black t-shirt",
     rating: 4.7,
     reviewCount: 42300,
@@ -69,7 +70,7 @@ export const dummyProducts: Product[] = [
   },
   {
     id: "p6",
-    imageUrl: "https://picsum.photos/seed/allen-solly-tshirt/300/400",
+    imageUrl: productImage('allen-solly-tshirt', 300, 400),
     imageAlt: "Allen Solly blue polo t-shirt",
     rating: 4.3,
     reviewCount: 7600,
@@ -90,9 +91,9 @@ export const reviews: ReviewItem[] = [
     verified: true,
     text: 'The Tommy Hilfiger T-shirt combines comfort, quality, and timeless style. The fabric feels soft and breathable, while the fit is flattering and comfortable for everyday wear. Its iconic branding and premium finish make it a versatile choice for casual outfits.',
     images: [
-      'https://picsum.photos/seed/review-1a/150/150',
-      'https://picsum.photos/seed/review-1b/150/150',
-      'https://picsum.photos/seed/review-1c/150/150',
+      productImage('review-1a', 150, 150),
+      productImage('review-1b', 150, 150),
+      productImage('review-1c', 150, 150),
     ],
     helpfulCount: 0,
     unhelpfulCount: 0,
@@ -116,10 +117,10 @@ export const DUMMY_Details: ProductDetailsProps  = {
   currencySymbol: 'Rs.',
   mrp: 2999,
   images: [
-    'https://picsum.photos/seed/jacket-1/500/650',
-    'https://picsum.photos/seed/jacket-2/500/650',
-    'https://picsum.photos/seed/jacket-3/500/650',
-    'https://picsum.photos/seed/jacket-4/500/650',
+    productImage('jacket-1', 500, 650),
+    productImage('jacket-2', 500, 650),
+    productImage('jacket-3', 500, 650),
+    productImage('jacket-4', 500, 650),
   ],
   sizes: ['S', 'M', 'L', 'XL', 'XXL'],
   outOfStockSizes: [],
@@ -138,10 +139,10 @@ export const ratingBreakdown: RatingBreakdown[] = [
 ]
 
 export const customerPhotos = [
-  'https://picsum.photos/seed/review-photo-1/200/200',
-  'https://picsum.photos/seed/review-photo-2/200/200',
-  'https://picsum.photos/seed/review-photo-3/200/200',
-  'https://picsum.photos/seed/review-photo-4/200/200',
+  productImage('review-photo-1', 200, 200),
+  productImage('review-photo-2', 200, 200),
+  productImage('review-photo-3', 200, 200),
+  productImage('review-photo-4', 200, 200),
 ]
 
 export default dummyProducts;
@@ -157,14 +158,17 @@ export const dummyOrdersInTransit: OrderItem[] = [
     placedOn: '27 Oct 2026',
     brand: 'Vogue Atelier Edit',
     title: 'Structured Wool-Blend Oversized Blazer',
-    imageUrl: 'https://picsum.photos/seed/wool-blazer/120/150',
+    imageUrl: productImage('wool-blazer', 120, 150),
     attributes: ['Color: Charcoal Gray', 'Size: S', 'Qty: 1'],
     price: 245,
+    mrp: 499,
+    discountOnMRP: 254,
     statusLabel: 'Dispatched',
     supportLinks: [
       { label: 'Item Support', emphasis: true },
       { label: 'Exchange Size' },
     ],
+    qty: 1,
   },
   {
     id: 'in1-i2',
@@ -174,14 +178,17 @@ export const dummyOrdersInTransit: OrderItem[] = [
     placedOn: '27 Oct 2026',
     brand: 'Valor Footwear Lab',
     title: 'Classic Italian Minimalist Sneakers',
-    imageUrl: 'https://picsum.photos/seed/white-sneakers/120/150',
+    imageUrl: productImage('white-sneakers', 120, 150),
     attributes: ['Color: Chalk White', 'Size: EU 42', 'Qty: 1'],
     price: 120,
+    mrp: 249,
+    discountOnMRP: 129,
     statusLabel: 'Dispatched',
     supportLinks: [
       { label: 'Item Support', emphasis: true },
       { label: 'Care Guide' },
     ],
+    qty: 1,
   },
   
 ]
@@ -196,11 +203,14 @@ export const dummyOrdersDelivered: OrderItem[] = [
     deliveredOnShort: '18 Oct',
     brand: 'Vogue Atelier Modern',
     title: 'Mulberry Silk Knit Polo',
-    imageUrl: 'https://picsum.photos/seed/knit-polo/120/150',
+    imageUrl: productImage('knit-polo', 120, 150),
     attributes: ['Size: M', 'Color: Ecru Cream', 'Qty: 1'],
     price: 185,
+    mrp: 249,
+    discountOnMRP: 64,
     deliveredNote: 'Delivered to Concierge Front Desk',
     rating: 4,
+    qty: 1,
   },
   {
     id: 'd2-i1',
@@ -211,11 +221,14 @@ export const dummyOrdersDelivered: OrderItem[] = [
     deliveredOnShort: '18 Oct',
     brand: 'Vogue Atelier Modern',
     title: 'Mulberry Silk Knit Polo',
-    imageUrl: 'https://picsum.photos/seed/knit-polo/120/150',
+    imageUrl: productImage('knit-polo', 120, 150),
     attributes: ['Size: M', 'Color: Ecru Cream', 'Qty: 1'],
     price: 185,
+    mrp: 249,
+    discountOnMRP: 64,
     deliveredNote: 'Delivered to Concierge Front Desk',
     rating: 4,
+    qty: 2,
   }
 ]
 
@@ -253,5 +266,29 @@ export const DEFAULT_SUPPORT_ACTIONS: SupportAction[] = [
     buttonLabel: 'Cancel order',
     icon: "XCircle",
     tone: 'danger',
+  },
+]
+
+
+
+export const PLATFORM_FEE = 23
+export const DONATION_OPTIONS = [10, 20, 50, 100]
+
+// Dummy data — replace with your cart store / API response.
+export const dummyItems: CartItem[] = [
+  {
+    id: 'c1',
+    imageUrl: productImage('leotude-tshirt', 200, 260),
+    brand: 'Leotude',
+    title: 'Men Printed T-shirt',
+    soldBy: 'LEOTUDE LIFESTYLE PRIVATE LIMITED',
+    size: 'XL',
+    availableSizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    qty: 1,
+    price: 529,
+    mrp: 1099,
+    returnDays: 7,
+    deliveryRange: '29 Oct - 31 Oct',
+    selected: true,
   },
 ]

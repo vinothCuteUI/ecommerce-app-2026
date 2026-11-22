@@ -87,7 +87,10 @@ export interface ReviewsProps {
 }
 
 export interface CartItem {
+  /** Cart line id */
   id: string
+  /** ADDED: links the line back to the catalog */
+  productId?: string
   imageUrl: string
   brand: string
   title: string
@@ -98,8 +101,81 @@ export interface CartItem {
   maxQty?: number
   price: number
   mrp: number
+  /** ADDED: ISO currency code */
+  currency?: string
   returnDays: number
   deliveryRange: string
   selected: boolean
 }
 
+/* ---------------------------------------------------------------------------
+ * Stored / server entities (what the API returns and the mock DB holds).
+ * utils/selectors.ts turns these into the UI contracts above
+ * (ProductCardProps, CartItem, ReviewsProps...).
+ * ------------------------------------------------------------------------ */
+
+export type Gender = 'men' | 'women' | 'boys' | 'girls'
+
+export interface ProductOffer {
+  bestPrice: number
+  couponCode: string
+  couponDiscount: number
+}
+
+/** Catalog entity: the single source of truth for everything about a product. */
+export interface Product {
+  id: string
+  brand: string
+  title: string
+  gender: Gender
+  /** Filter slug, e.g. 'tshirts' (matches the FilterOption value) */
+  category: string
+  /** Filter slug, e.g. 'grey' */
+  color: string
+  /** Display name, e.g. 'Charcoal Gray' */
+  colorName: string
+  /** images[0] is the thumbnail used by cards, cart and orders */
+  images: string[]
+  price: number
+  mrp?: number
+  /** ISO 4217 code, e.g. 'INR' */
+  currency: string
+  rating: number
+  reviewCount: number
+  sizes: string[]
+  outOfStockSizes: string[]
+  soldBy: string
+  returnDays: number
+  offer?: ProductOffer
+}
+
+export interface Review {
+  id: string
+  productId: string
+  author: string
+  /** ISO date, e.g. '2026-05-22' */
+  date: string
+  rating: number
+  text: string
+  images?: string[]
+  helpfulCount?: number
+  unhelpfulCount?: number
+  verified?: boolean
+}
+
+export interface ReviewSummary {
+  productId: string
+  overallRating: number
+  verifiedBuyerCount: number
+  breakdown: RatingBreakdown[]
+  customerPhotos: string[]
+}
+
+/** Stored cart line: only a reference and the shopper's choices. */
+export interface CartLine {
+  id: string
+  productId: string
+  size: string
+  qty: number
+  selected: boolean
+}

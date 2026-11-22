@@ -1,5 +1,5 @@
 import React from 'react'
-import { formatReviewCount } from '../../utils/common'
+import { formatReviewCount } from '../../utils/format'
 import { Star } from 'lucide-react'
 
 const RatingPill:React.FC< {rating: number; reviewCount: number;}> = ({rating, reviewCount}) => {

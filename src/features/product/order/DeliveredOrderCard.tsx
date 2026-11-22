@@ -9,6 +9,7 @@ import {
   OrderItemInfo,
 } from './OrderParts'
 import Button from '../../../components/common/Button'
+import { formatOrderId } from '../../../utils/format'
 
 interface DeliveredOrderCardProps {
   order: OrderItem[]
@@ -59,33 +60,35 @@ const DeliveredOrderCard: React.FC<DeliveredOrderCardProps> = ({
     Object.fromEntries(order.map((i) => [i.id, i.rating ?? 0]))
   )
 
-  const handleRate = (itemId: string, orderId: string, rating: number) => {
+  // One card per order: every item in `order` belongs to the same order.
+  const first = order[0]
+  if (!first) return null
+  const orderId = first.orderId ?? ''
+
+  const handleRate = (itemId: string, rating: number) => {
     setRatings((prev) => ({ ...prev, [itemId]: rating }))
     onRate?.(orderId, itemId, rating)
   }
 
   return (
-     order.map((item) => (
     <article
       className='rounded-lg overflow-hidden'
       style={{ backgroundColor: CARD_BG }}
     >
       <header className='flex flex-wrap items-start justify-between gap-4 px-6 py-4'>
         <div className='flex flex-wrap gap-x-10 gap-y-3'>
-          <MetaBlock label='Order Identifier' value={item.orderId} />
+          <MetaBlock label='Order Identifier' value={orderId ? formatOrderId(orderId) : 'N/A'} />
           <MetaBlock
             label='Delivered On'
-            value={item.deliveredOn ? item.deliveredOn : 'N/A'}
+            value={first.deliveredOn ?? 'N/A'}
             valueColor={TEAL}
           />
         </div>
-        <StatusPill variant='delivered'>
-          Delivered
-        </StatusPill>
+        <StatusPill variant='delivered'>Delivered</StatusPill>
       </header>
 
       <div className='mx-2 rounded-lg bg-white divide-y divide-gray-100'>
-       
+        {order.map((item) => (
           <div
             key={item.id}
             className='flex flex-col md:flex-row md:items-center justify-between gap-4 px-5 py-4'
@@ -106,17 +109,17 @@ const DeliveredOrderCard: React.FC<DeliveredOrderCardProps> = ({
             />
             <RatingInput
               value={ratings[item.id] ?? 0}
-              onChange={(rating) => handleRate(item.id, item.orderId, rating)}
+              onChange={(rating) => handleRate(item.id, rating)}
             />
           </div>
-       
+        ))}
       </div>
 
       <footer className='flex flex-wrap items-center justify-between gap-4 px-6 py-4'>
         <div className='flex flex-wrap items-center gap-6'>
           <button
             type='button'
-            onClick={() => onDownloadInvoice?.(item.orderId)}
+            onClick={() => onDownloadInvoice?.(orderId)}
             className={footerLinkClasses}
           >
             <FileText size={14} />
@@ -124,7 +127,7 @@ const DeliveredOrderCard: React.FC<DeliveredOrderCardProps> = ({
           </button>
           <button
             type='button'
-            onClick={() => onRateReview?.(item.orderId)}
+            onClick={() => onRateReview?.(orderId)}
             className={footerLinkClasses}
           >
             <MessageSquare size={14} />
@@ -134,13 +137,12 @@ const DeliveredOrderCard: React.FC<DeliveredOrderCardProps> = ({
         <Button
           iconAfter={<ArrowRight size={14} />}
           style={{ backgroundColor: 'var(--primary-color)', fontSize: 12 }}
-          onClick={() => onViewDetails?.(item.orderId)}
+          onClick={() => onViewDetails?.(orderId)}
         >
           View order details
         </Button>
       </footer>
     </article>
-     ))
   )
 }
 
