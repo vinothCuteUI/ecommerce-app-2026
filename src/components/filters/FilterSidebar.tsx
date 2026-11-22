@@ -28,7 +28,7 @@ const PriceRange: React.FC<{
           style={{
             left: `${loPercent}%`,
             right: `${100 - hiPercent}%`,
-            backgroundColor: "text-(--primary-color)",
+            backgroundColor: "var(--primary-color)",
           }}
         />
         <input
@@ -159,7 +159,7 @@ const FilterSectionBlock: React.FC<{
                       style={{
                         backgroundColor: option.color ?? "#e5e7eb",
                         // @ts-expect-error -- CSS var for ring color via inline style
-                        "--tw-ring-color": "text-(--primary-color)",
+                        "--tw-ring-color": "var(--primary-color)",
                       }}
                     />
                   </span>
@@ -187,7 +187,7 @@ const FilterSectionBlock: React.FC<{
             <button
               type="button"
               onClick={() => setExpanded(true)}
-              className="text-sm font-medium text-(--primary-color)"
+              className="text-sm font-medium text-(--primary-text)"
               
             >
               + {remaining} more
@@ -197,7 +197,7 @@ const FilterSectionBlock: React.FC<{
             <button
               type="button"
               onClick={() => setExpanded(false)}
-              className="text-sm font-medium text-(--primary-color)"
+              className="text-sm font-medium text-(--primary-text)"
              
             >
               Show less
@@ -232,7 +232,7 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({
           <button
             type="button"
             onClick={onClearAll}
-            className="text-xs font-bold tracking-wide text-(--primary-color)"
+            className="text-xs font-bold tracking-wide text-(--primary-text)"
            
           >
             CLEAR ALL

@@ -89,7 +89,7 @@ const OrderList: React.FC<OrderListProps> = ({
               type='button'
               onClick={onClearAll}
               className='mt-4 text-[12px] font-bold tracking-wider uppercase cursor-pointer hover:opacity-80'
-              style={{ color: 'var(--primary-color)' }}
+              style={{ color: 'var(--primary-text)' }}
             >
               Clear all filters
             </button>

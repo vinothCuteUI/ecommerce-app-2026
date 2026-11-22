@@ -39,7 +39,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, onNavigate }) => {
                         }
                       : undefined
                   }
-                  className='text-gray-400 hover:underline hover:text-(--primary-color)'
+                  className='text-gray-400 hover:underline hover:text-(--primary-text)'
                 >
                   {item.label}
                 </a>

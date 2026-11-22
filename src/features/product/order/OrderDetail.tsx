@@ -86,7 +86,7 @@ const OrderDetail: React.FC = () => {
         <div className="w-[80%] mx-auto py-6">
             <p
               className='text-[10px] font-bold tracking-wider uppercase mb-2'
-              style={{ color: "var(--primary-color)" }}
+              style={{ color: "var(--primary-text)" }}
             >
               order reference <StatusPill variant={status}>{status}</StatusPill>
             </p>
@@ -94,7 +94,7 @@ const OrderDetail: React.FC = () => {
              Order {orderItem.orderId && formatOrderId(orderItem.orderId)}
             </h4>
               <p className='text-[11px] text-gray-500 mt-0.5'>
-                Placed On: <span className='text-gray-900 font-bold'>{orderItem.placedOn}</span> <span className='mx-2 text-(--primary-color)'>•</span> Est. Arrival: <span className='text-gray-900 font-bold'>{orderItem.estimatedDelivery}</span>
+                Placed On: <span className='text-gray-900 font-bold'>{orderItem.placedOn}</span> <span className='mx-2 text-(--primary-text)'>•</span> Est. Arrival: <span className='text-gray-900 font-bold'>{orderItem.estimatedDelivery}</span>
               </p>
         </div>
       </div>
@@ -108,10 +108,10 @@ const OrderDetail: React.FC = () => {
               <div>
                 <h4 
                 className='text-[10px] font-bold tracking-wider uppercase mb-1'
-                style={{ color: "var(--primary-color)" }}>Active consignment</h4>
+                style={{ color: "var(--primary-text)" }}>Active consignment</h4>
                 <h3 className='text-md font-bold text-gray-900 m-0 mb-1'>Express Cargo</h3>
                 <p className='text-[11px] text-gray-500 mt-0.5'>
-                  Carrier:  <span className='text-gray-900 font-bold'>BlueDart Express</span> <span className='mx-2 text-(--primary-color)'>•</span> AWB: <span className='text-gray-900 font-bold'>#8493014987969</span>
+                  Carrier:  <span className='text-gray-900 font-bold'>BlueDart Express</span> <span className='mx-2 text-(--primary-text)'>•</span> AWB: <span className='text-gray-900 font-bold'>#8493014987969</span>
                 </p>
               </div>
 
@@ -124,7 +124,7 @@ const OrderDetail: React.FC = () => {
 
               <div className='text-right'>
                 <h4 className='text-gray-500 text-[10px] uppercase font-bold mb-2' >Estimated Delivery</h4>
-                <p className='text-(--primary-color) text-md font-bold m-0'>Mon, Oct 28, 2026 • 10:00 AM</p>
+                <p className='text-(--primary-text) text-md font-bold m-0'>Mon, Oct 28, 2026 • 10:00 AM</p>
               </div>
               
             </div>
@@ -204,7 +204,7 @@ const OrderDetail: React.FC = () => {
               <PriceRow
                 label='Coupon Discount'
                 value={
-                  <button type='button' style={{ color: "var(--primary-color)" }}>
+                  <button type='button' style={{ color: "var(--primary-text)" }}>
                     Apply Coupon
                   </button>
                 }
@@ -216,7 +216,7 @@ const OrderDetail: React.FC = () => {
                     <button
                       type='button'
                       className='ml-1 font-semibold'
-                      style={{ color: "var(--primary-color)" }}
+                      style={{ color: "var(--primary-text)" }}
                     >
                       Know More
                     </button>

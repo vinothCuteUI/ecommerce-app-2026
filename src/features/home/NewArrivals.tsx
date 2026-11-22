@@ -32,7 +32,7 @@ const ArrivalCard: React.FC<{
         >
           <Heart
             size={16}
-            className={wishlisted ? 'text-(--primary-color)' : 'text-gray-800'}
+            className={wishlisted ? 'var(--primary-color)' : 'text-gray-800'}
             fill={wishlisted ? 'currentColor' : 'none'}
           />
         </button>

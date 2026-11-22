@@ -84,7 +84,7 @@ const OrderFilterSidebar: React.FC<OrderFilterSidebarProps> = ({
         <div className='flex items-center gap-2'>
           <SlidersHorizontal
             size={16}
-            style={{ color: 'var(--primary-color)' }}
+            style={{ color: 'var(--primary-text)' }}
           />
           <h3 className='text-[15px] font-semibold tracking-wider text-gray-900 uppercase'>
             Filter Orders
@@ -94,7 +94,7 @@ const OrderFilterSidebar: React.FC<OrderFilterSidebarProps> = ({
           type='button'
           onClick={handleClearAll}
           className='text-[11px] font-bold tracking-wider uppercase cursor-pointer hover:opacity-80'
-          style={{ color: 'var(--primary-color)' }}
+          style={{ color: 'var(--primary-text)' }}
         >
           Clear All
         </button>
@@ -149,7 +149,7 @@ const OrderFilterSidebar: React.FC<OrderFilterSidebarProps> = ({
                       }
                     >
                       {checked && (
-                        <Check size={12} strokeWidth={3} className='text-white' />
+                        <Check size={12} strokeWidth={3} className='text-(--on-primary)' />
                       )}
                     </span>
                     <span
@@ -168,8 +168,8 @@ const OrderFilterSidebar: React.FC<OrderFilterSidebarProps> = ({
                     <span
                       className='min-w-6 rounded-full px-2 py-0.5 text-center text-[11px] font-medium'
                       style={{
-                        backgroundColor: '#fde4ea',
-                        color: 'var(--primary-color)',
+                        backgroundColor: 'var(--primary-soft)',
+                        color: 'var(--primary-text)',
                       }}
                     >
                       {opt.count}
@@ -207,7 +207,7 @@ const OrderFilterSidebar: React.FC<OrderFilterSidebarProps> = ({
                       ? 'bg-gray-100 font-semibold'
                       : 'text-gray-800 hover:bg-gray-50'
                   }`}
-                  style={active ? { color: 'var(--primary-color)' } : undefined}
+                  style={active ? { color: 'var(--primary-text)' } : undefined}
                 >
                   <span className='flex items-center gap-2'>
                     <span

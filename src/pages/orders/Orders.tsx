@@ -35,7 +35,7 @@ const Orders = () => {
               return (
                 <li key={crumb.label} className='flex items-center gap-2'>
                   {isLast ? (
-                    <span aria-current='page' style={{ color: 'var(--primary-color)' }}>
+                    <span aria-current='page' style={{ color: 'var(--primary-text)' }}>
                       {crumb.label}
                     </span>
                   ) : crumb.to ? (

@@ -29,7 +29,13 @@
   line-height: 1.1;
 }
 :root{
-  --primary-color:#ff3f6c;
+  /* Brand theme: gold. Use these tokens instead of hex values. */
+  --primary-color:#e6b45a;   /* fills, borders, icons, progress, checkboxes */
+  --primary-hover:#d6a040;   /* hover state for gold fills */
+  --primary-text:#8a6116;    /* gold text on light backgrounds (passes WCAG AA) */
+  --primary-soft:#fbf2e1;    /* tinted backgrounds: pills, badges, banners */
+  --primary-soft-border:#f0dcb3;
+  --on-primary:#1f1915;      /* text/icons placed ON a gold fill */
   --teal-color:#0d9488;
 }
 body{
@@ -52,7 +58,7 @@ body{
   height: 14px;
   border-radius: 9999px;
   background: white;
-  border: 2px solid text-(--primary-color);
+  border: 2px solid var(--primary-color);
   box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
   cursor: pointer;
 }
@@ -62,6 +68,6 @@ body{
   height: 14px;
   border-radius: 9999px;
   background: white;
-  border: 2px solid text-(--primary-color);
+  border: 2px solid var(--primary-color);
   cursor: pointer;
 }
