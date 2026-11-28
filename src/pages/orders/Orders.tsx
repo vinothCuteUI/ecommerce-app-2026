@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ReceiptText, Search } from 'lucide-react'
 import OrderList from '../../features/product/order/OrdersList'

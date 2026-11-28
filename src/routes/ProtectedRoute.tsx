@@ -1,4 +1,4 @@
-import React, { type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useAppSelector } from '../hooks/storeRoot';
 import { Navigate, useLocation } from 'react-router-dom';
 import { selectUser } from '../store/authSlice';

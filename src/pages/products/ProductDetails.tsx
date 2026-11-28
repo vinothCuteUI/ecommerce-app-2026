@@ -13,7 +13,8 @@ import { customerPhotos, DUMMY_Details, ratingBreakdown, reviews } from '../../s
 
 
 const ProductDetails: React.FC = () => {
-  const [productDetail, setProductDetail] = useState<ProductDetailsProps>(DUMMY_Details);
+  // Static mock for now; add the setter back when the product is fetched by id.
+  const [productDetail] = useState<ProductDetailsProps>(DUMMY_Details);
   const {mrp, price, images, sizes, outOfStockSizes, title, brand, currencySymbol, bestPrice, couponCode, couponDiscount} = productDetail
   const discountPercent =
     mrp && mrp > price ? Math.round(((mrp - price) / mrp) * 100) : null
