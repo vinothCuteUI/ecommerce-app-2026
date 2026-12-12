@@ -49,7 +49,7 @@ const DeliveryDestination: React.FC<DeliveryDestinationProps> = ({
 
     {courier && (
       <div className='mt-4 flex items-center gap-4 rounded-md bg-gray-100 px-4 py-3'>
-        <Bike size={22} style={{ color: 'var(--primary-color)' }} aria-hidden />
+        <Bike size={22} style={{ color: 'var(--primary-text)' }} aria-hidden />
         <div>
           <p className='text-[10px] font-bold tracking-wider text-gray-500 uppercase'>
             Assigned courier executive

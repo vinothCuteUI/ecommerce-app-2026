@@ -65,7 +65,7 @@ const CartPage: React.FC<CartPageProps> = ({
       {/* Left: address + items */}
       <div className='grow min-w-0'>
         {/* Delivery address */}
-        <div className='flex items-center justify-between rounded-md border border-[#ffe3e0] bg-[#fff5f4] px-5 py-4'>
+        <div className='flex items-center justify-between rounded-md border border-(--primary-soft-border) bg-(--primary-soft) px-5 py-4'>
           <p className='text-sm text-gray-800'>
             Deliver to: <span className='font-semibold'>{pincode}</span>
           </p>
@@ -150,7 +150,7 @@ const CartPage: React.FC<CartPageProps> = ({
             <button
               type='button'
               className='font-semibold'
-              style={{ color: "var(--primary-color)" }}
+              style={{ color: "var(--primary-text)" }}
             >
               Login
             </button>{' '}
@@ -186,7 +186,7 @@ const CartPage: React.FC<CartPageProps> = ({
                   className='rounded-full border bg-white px-4 py-1.5 text-sm font-medium transition-colors'
                   style={{
                     borderColor: active ? "var(--primary-color)" : '#d1d5db',
-                    color: active ? "var(--primary-color)" : '#374151',
+                    color: active ? "var(--primary-text)" : '#374151',
                   }}
                 >
                   {formatINR(amount)}
@@ -197,7 +197,7 @@ const CartPage: React.FC<CartPageProps> = ({
           <button
             type='button'
             className='mt-4 text-sm font-semibold'
-            style={{ color: "var(--primary-color)" }}
+            style={{ color: "var(--primary-text)" }}
           >
             Know More
           </button>
@@ -223,7 +223,7 @@ const CartPage: React.FC<CartPageProps> = ({
             <PriceRow
               label='Coupon Discount'
               value={
-                <button type='button' style={{ color: "var(--primary-color)" }}>
+                <button type='button' style={{ color: "var(--primary-text)" }}>
                   Apply Coupon
                 </button>
               }
@@ -235,7 +235,7 @@ const CartPage: React.FC<CartPageProps> = ({
                   <button
                     type='button'
                     className='ml-1 font-semibold'
-                    style={{ color: "var(--primary-color)" }}
+                    style={{ color: "var(--primary-text)" }}
                   >
                     Know More
                   </button>
@@ -255,11 +255,11 @@ const CartPage: React.FC<CartPageProps> = ({
 
           <p className='text-xs text-gray-500 mt-5 leading-relaxed'>
             By placing the order, you agree to our{' '}
-            <span className='font-semibold' style={{ color: "var(--primary-color)" }}>
+            <span className='font-semibold' style={{ color: "var(--primary-text)" }}>
               Terms of Use
             </span>{' '}
             and{' '}
-            <span className='font-semibold' style={{ color: "var(--primary-color)" }}>
+            <span className='font-semibold' style={{ color: "var(--primary-text)" }}>
               Privacy Policy
             </span>
           </p>

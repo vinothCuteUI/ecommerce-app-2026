@@ -13,7 +13,8 @@ import { customerPhotos, DUMMY_Details, ratingBreakdown, reviews } from '../../s
 
 
 const ProductDetails: React.FC = () => {
-  const [productDetail, setProductDetail] = useState<ProductDetailsProps>(DUMMY_Details);
+  // Static mock for now; add the setter back when the product is fetched by id.
+  const [productDetail] = useState<ProductDetailsProps>(DUMMY_Details);
   const {mrp, price, images, sizes, outOfStockSizes, title, brand, currencySymbol, bestPrice, couponCode, couponDiscount} = productDetail
   const discountPercent =
     mrp && mrp > price ? Math.round(((mrp - price) / mrp) * 100) : null
@@ -117,7 +118,7 @@ const ProductDetails: React.FC = () => {
                     className='min-w-[44px] h-11 px-3 rounded-md border-2 text-sm font-medium flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-not-allowed bg-white'
                     style={{
                       borderColor: selected ? 'var(--primary-color)' : '#e5e7eb',
-                      color: selected ? 'var(--primary-color)' : '#374151',
+                      color: selected ? 'var(--primary-text)' : '#374151',
                     }}
                   >
                     {size}
@@ -140,7 +141,7 @@ const ProductDetails: React.FC = () => {
                 <Heart
                   size={16}
                   className={wishlisted ? 'fill-current' : ''}
-                  style={{ color: wishlisted ? 'var(--primary-color)' : undefined }}
+                  style={{ color: wishlisted ? 'var(--primary-text)' : undefined }}
                 />
               }
             >
@@ -189,7 +190,7 @@ const ProductDetails: React.FC = () => {
           {/* Best offers */}
           <div className='mt-6 pt-4 border-t border-gray-200'>
             <h3 className='flex items-center gap-1.5 text-sm font-semibold text-gray-900 mb-3'>
-              <Tag size={15} style={{ color: 'var(--primary-color)' }} />
+              <Tag size={15} style={{ color: 'var(--primary-text)' }} />
               BEST OFFERS
             </h3>
             <div className='border border-dashed border-gray-300 rounded p-3'>

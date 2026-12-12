@@ -96,7 +96,7 @@ const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                 {/* White fade on the left keeps the copy readable on any photo */}
                 <div className='absolute inset-0 bg-linear-to-r from-white via-white/85 to-transparent sm:via-white/70 sm:to-60%' />
 
-                <div className='relative flex h-full flex-col justify-center px-6 sm:px-12 lg:px-20'>
+                <div className='container px-10 relative flex h-full flex-col justify-center sm:px-12 lg:px-10'>
                   {slide.eyebrow && (
                     <p className='text-eyebrow text-gray-900'>
                       {slide.eyebrow}

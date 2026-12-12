@@ -3,7 +3,7 @@ import { X, RotateCcw, Check, Info, ChevronDown } from 'lucide-react'
 import { formatINR } from '../../utils/format'
 import type { CartItem } from '../../types/product'
 
-const ACCENT = '#ff3f6c'
+const ACCENT = 'var(--primary-color)'
 const TEAL = '#0d9488'
 
 

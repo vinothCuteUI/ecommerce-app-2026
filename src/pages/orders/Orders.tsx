@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ReceiptText, Search } from 'lucide-react'
 import OrderList from '../../features/product/order/OrdersList'
@@ -35,7 +35,7 @@ const Orders = () => {
               return (
                 <li key={crumb.label} className='flex items-center gap-2'>
                   {isLast ? (
-                    <span aria-current='page' style={{ color: 'var(--primary-color)' }}>
+                    <span aria-current='page' style={{ color: 'var(--primary-text)' }}>
                       {crumb.label}
                     </span>
                   ) : crumb.to ? (

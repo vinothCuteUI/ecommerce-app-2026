@@ -32,7 +32,7 @@ export const StatusPill: React.FC<{
   variant === 'transit' ? (
     <span
       className='inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold tracking-wider uppercase'
-      style={{ backgroundColor: '#fde4ea', color: "var(--primary-color)" }}
+      style={{ backgroundColor: 'var(--primary-soft)', color: "var(--primary-text)" }}
     >
       <span
         className='w-1.5 h-1.5 rounded-full'
@@ -76,7 +76,7 @@ export const OrderItemInfo: React.FC<{
     <div className='min-w-0'>
       <p
         className='text-[10px] font-bold tracking-wider uppercase'
-        style={{ color: "var(--primary-color)" }}
+        style={{ color: "var(--primary-text)" }}
       >
         {item.brand}
       </p>

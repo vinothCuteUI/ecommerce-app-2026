@@ -111,7 +111,7 @@ const Newsletter: React.FC = () => {
         />
         <button
           type='submit'
-          className='shrink-0 rounded-r-md px-6 text-[13px] font-bold tracking-wider text-white uppercase cursor-pointer hover:opacity-90'
+          className='shrink-0 rounded-r-md px-6 text-[13px] font-bold tracking-wider text-(--on-primary) uppercase cursor-pointer hover:opacity-90'
           style={{ backgroundColor: 'var(--primary-color)' }}
         >
           Subscribe
@@ -134,7 +134,7 @@ const Footer = () => {
   const year = new Date().getFullYear()
 
   return (
-    <footer className='mt-16 border-t border-gray-200 bg-gray-100'>
+    <footer className='mt-0 border-t border-gray-200 bg-gray-100'>
       <div className='container px-10 pt-16 pb-8'>
         <div className='grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4'>
           <LinkColumn title='Customer Policies' links={CUSTOMER_POLICIES} />
@@ -148,11 +148,11 @@ const Footer = () => {
             </p>
             <div className='mt-5 flex flex-wrap items-center gap-6 text-[13px] font-semibold text-gray-900'>
               <span className='flex items-center gap-2'>
-                <BadgeCheck size={20} style={{ color: 'var(--primary-color)' }} />
+                <BadgeCheck size={20} style={{ color: 'var(--primary-text)' }} />
                 100% Original
               </span>
               <span className='flex items-center gap-2'>
-                <RefreshCcw size={18} style={{ color: 'var(--primary-color)' }} />
+                <RefreshCcw size={18} style={{ color: 'var(--primary-text)' }} />
                 14 Days Return
               </span>
             </div>

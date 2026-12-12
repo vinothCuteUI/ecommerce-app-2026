@@ -65,6 +65,9 @@ const router = createBrowserRouter([
       },
     ]
   }
-]);
+], {
+  // The site lives under /ecommerce-app-2026/ on GitHub Pages (see `base` in vite.config.ts).
+  basename: import.meta.env.BASE_URL,
+});
 
 export default router;

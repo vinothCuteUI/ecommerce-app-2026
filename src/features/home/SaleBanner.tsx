@@ -43,7 +43,7 @@ const SaleBanner: React.FC<SaleBannerProps> = ({
           {eyebrow}
         </p>
         <h2 className='mt-3 font-editorial text-4xl leading-tight text-white md:text-6xl'>
-          {titleLead} <span className='text-[#e6b45a]'>{titleHighlight}</span>
+          {titleLead} <span className='text-(--primary-color)'>{titleHighlight}</span>
         </h2>
         <p className='mt-2 text-[14px] text-white/85 md:text-[16px]'>{subtitle}</p>
         <Link

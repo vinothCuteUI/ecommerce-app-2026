@@ -1,6 +1,6 @@
 import React from 'react'
 
-const ACCENT = '#ff3f6c'
+const ACCENT = 'var(--primary-color)'
 
 export type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'accentOutline'
 export type ButtonSize = 'sm' | 'md' | 'lg'
@@ -21,11 +21,11 @@ const baseClasses =
 
 // Variants control color / border / casing only.
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'text-white uppercase tracking-wide hover:opacity-90',
+  primary: 'text-(--on-primary) uppercase tracking-wide hover:opacity-90',
   outline:
     'border border-gray-300 text-gray-700 uppercase tracking-wide hover:border-gray-400',
   ghost: 'hover:opacity-80',
-  accentOutline: 'border uppercase tracking-wide hover:bg-pink-50',
+  accentOutline: 'border uppercase tracking-wide hover:bg-(--primary-soft)',
 }
 
 // Sizes control text size and padding.

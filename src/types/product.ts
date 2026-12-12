@@ -1,5 +1,7 @@
 export interface ProductCardProps {
   imageUrl: string;
+  /** Extra photos for the card slider. Falls back to `imageUrl` when empty. */
+  images?: string[];
   imageAlt?: string;
   rating: number;
   reviewCount: number;
@@ -59,7 +61,7 @@ export interface FilterSidebarProps {
   onClearAll?: () => void;
 }
 
-export const ACCENT = "#ff3f6c";
+export const ACCENT = 'var(--primary-color)';
 
 export interface RatingBreakdown {
   star: 1 | 2 | 3 | 4 | 5

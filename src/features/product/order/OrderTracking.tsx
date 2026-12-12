@@ -15,7 +15,7 @@ const OrderTracking = () => {
                 borderColor: 'var(--primary-color)',
                 }}
                 >
-                <Check size={12} strokeWidth={3} className='text-white' />
+                <Check size={12} strokeWidth={3} className='text-(--on-primary)' />
             </span>
             
             <div className='text-[10px] pt-0.5 text-center mt-2'>
@@ -33,7 +33,7 @@ const OrderTracking = () => {
                 borderColor: 'var(--primary-color)',
                 }}
                 >
-                <Check size={12} strokeWidth={3} className='text-white' />
+                <Check size={12} strokeWidth={3} className='text-(--on-primary)' />
             </span>
             <div className='text-[10px] pt-0.5 text-center mt-2'>
                 <span className='uppercase'>Shipped</span>
@@ -50,7 +50,7 @@ const OrderTracking = () => {
                 borderColor: 'var(--primary-color)',
                 }}
                 >
-                <Check size={12} strokeWidth={3} className='text-white' />
+                <Check size={12} strokeWidth={3} className='text-(--on-primary)' />
             </span>
            <div className='text-[10px] pt-0.5 text-center mt-2'>
                

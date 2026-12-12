@@ -4,7 +4,7 @@ import type { ReviewItem, ReviewsProps } from '../../types/product'
 
 const TEAL = '#0d9488'
 const GOLD = '#f5a623'
-const ACCENT = '#ff3f6c'
+const ACCENT = 'var(--primary-color)'
 
 
 

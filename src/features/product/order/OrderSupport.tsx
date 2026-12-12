@@ -8,7 +8,9 @@ import { DEFAULT_SUPPORT_ACTIONS } from '../../../store/data/product'
 import Button from '../../../components/common/Button'
 import DynamicIcon from '../../../components/common/DynamicIcon'
 
-const DEFAULT_ACCENT = '#b3003c'
+const DEFAULT_ACCENT = 'var(--primary-text)'
+// Destructive actions (cancel, return) stay red regardless of the brand colour.
+const DANGER_COLOR = '#b3261e'
 
 
 const DEFAULT_HELPLINE: Required<SupportHelpline> = {
@@ -67,7 +69,7 @@ const OrderSupport: React.FC<OrderSupportProps> = ({
                       name={action.icon}
                       size={20}
                       strokeWidth={2}
-                      style={{ color: 'var(--primary-color)'}}
+                      style={{ color: 'var(--primary-text)'}}
                     />}
                   </span>
                   <div>
@@ -88,7 +90,7 @@ const OrderSupport: React.FC<OrderSupportProps> = ({
                   style={{
                     backgroundColor: danger ? '#fde1e1' : '#ffffff',
                     borderColor: 'transparent',
-                    color: danger ? accentColor : '#111827',
+                    color: danger ? DANGER_COLOR : '#111827',
                     fontSize: 11,
                     fontWeight: 700,
                     paddingTop: 10,
@@ -108,13 +110,13 @@ const OrderSupport: React.FC<OrderSupportProps> = ({
       <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg bg-[#1a1a1a] p-5 mt-6'>
         <div className='flex items-center gap-4'>
           <span
-            className='w-12 h-12 shrink-0 rounded-lg flex items-center justify-center text-white'
-            style={{ backgroundColor: accentColor }}
+            className='w-12 h-12 shrink-0 rounded-lg flex items-center justify-center text-(--on-primary)'
+            style={{ backgroundColor: 'var(--primary-color)' }}
           >
             <Headset size={22} />
           </span>
           <div>
-            <p className='text-[10px] font-bold tracking-wider uppercase text-[#ffb3c6]'>
+            <p className='text-[10px] font-bold tracking-wider uppercase text-(--primary-color)'>
               {line.brandLabel}
             </p>
             <p className='text-lg font-bold text-white leading-snug'>
@@ -128,7 +130,7 @@ const OrderSupport: React.FC<OrderSupportProps> = ({
           className='shrink-0'
           icon={<MessageSquare size={14} />}
           onClick={onStartChat}
-          style={{ backgroundColor: accentColor, fontSize: 11, fontWeight: 700 }}
+          style={{ backgroundColor: 'var(--primary-color)', fontSize: 11, fontWeight: 700 }}
         >
           Start live support chat
         </Button>
