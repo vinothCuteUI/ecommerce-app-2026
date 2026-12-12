@@ -1,6 +1,6 @@
 
 import type { OrderItem, SupportAction } from "../../types/orderTypes";
-import { productImage } from "./productImages";
+import { productGallery, productImage } from "./productImages";
 import type { CartItem, ProductCardProps, ProductDetailsProps, RatingBreakdown, ReviewItem } from "../../types/product";
 
 export type Product = Omit<ProductCardProps, "onClick" | "onWishlist"> & {
@@ -11,6 +11,7 @@ export const dummyProducts: Product[] = [
   {
     id: "p1",
     imageUrl: productImage('levis-tshirt', 300, 400),
+    images: productGallery('levis-tshirt'),
     imageAlt: "Levis white solid lounge t-shirt",
     rating: 4.4,
     reviewCount: 31000,
@@ -23,6 +24,7 @@ export const dummyProducts: Product[] = [
   {
     id: "p2",
     imageUrl: productImage('hrx-tshirt', 300, 400),
+    images: productGallery('hrx-tshirt'),
     imageAlt: "HRX black crew neck t-shirt",
     rating: 4.2,
     reviewCount: 18500,
@@ -35,6 +37,7 @@ export const dummyProducts: Product[] = [
   {
     id: "p3",
     imageUrl: productImage('puma-tshirt', 300, 400),
+    images: productGallery('puma-tshirt'),
     imageAlt: "Puma grey graphic t-shirt",
     rating: 4.6,
     reviewCount: 9800,
@@ -47,6 +50,7 @@ export const dummyProducts: Product[] = [
   {
     id: "p4",
     imageUrl: productImage('roadster-tshirt', 300, 400),
+    images: productGallery('roadster-tshirt'),
     imageAlt: "Roadster beige striped t-shirt",
     rating: 4.1,
     reviewCount: 5400,
@@ -59,6 +63,7 @@ export const dummyProducts: Product[] = [
   {
     id: "p5",
     imageUrl: productImage('nike-tshirt', 300, 400),
+    images: productGallery('nike-tshirt'),
     imageAlt: "Nike dri-fit black t-shirt",
     rating: 4.7,
     reviewCount: 42300,
@@ -71,6 +76,7 @@ export const dummyProducts: Product[] = [
   {
     id: "p6",
     imageUrl: productImage('allen-solly-tshirt', 300, 400),
+    images: productGallery('allen-solly-tshirt'),
     imageAlt: "Allen Solly blue polo t-shirt",
     rating: 4.3,
     reviewCount: 7600,

@@ -48,3 +48,25 @@ export const productImage = (key: string, width = 300, height = 400): string => 
   if (!id) return `https://picsum.photos/seed/${key}/${width}/${height}`
   return pexelsImage(id, width, height)
 }
+
+/** Tees used to fill out card galleries until each product has its own photo set. */
+const TEE_GALLERY = [
+  'levis-tshirt',
+  'hrx-tshirt',
+  'puma-tshirt',
+  'roadster-tshirt',
+  'nike-tshirt',
+  'allen-solly-tshirt',
+  'knit-polo',
+  'leotude-tshirt',
+]
+
+/**
+ * Placeholder gallery for a product card: its own photo first, then the next
+ * `count - 1` tees. Replace with the product's real angle shots when available.
+ */
+export const productGallery = (key: string, count = 4, width = 300, height = 400) => {
+  const start = Math.max(TEE_GALLERY.indexOf(key), 0)
+  const keys = [key, ...Array.from({ length: count - 1 }, (_, i) => TEE_GALLERY[(start + i + 1) % TEE_GALLERY.length])]
+  return keys.map((k) => productImage(k, width, height))
+}

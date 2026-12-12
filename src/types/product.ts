@@ -1,5 +1,7 @@
 export interface ProductCardProps {
   imageUrl: string;
+  /** Extra photos for the card slider. Falls back to `imageUrl` when empty. */
+  images?: string[];
   imageAlt?: string;
   rating: number;
   reviewCount: number;
